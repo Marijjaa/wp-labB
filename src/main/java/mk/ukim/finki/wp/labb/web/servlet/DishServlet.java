@@ -1,4 +1,4 @@
-package mk.ukim.finki.wp.labb.web;
+package mk.ukim.finki.wp.labb.web.servlet;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
