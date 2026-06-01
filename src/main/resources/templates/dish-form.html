@@ -33,6 +33,17 @@
     <input type="text" name="preparationTime" th:value="${dish?.getPreparationTime()}"/>
     <br/>
 
+    <label>
+        Select chef:
+    </label>
+    <select name="chefId">
+        <option th:each="chef : ${chefs}"
+                th:value="${chef.getId()}"
+                th:text="|${chef.getFirstName()} ${chef.getLastName()}|"
+                th:selected="${chef.getId()} == ${dish?.getChef()?.getId()}">
+        </option>
+    </select>
+
     <input type="submit">
 </form>
 </body>
