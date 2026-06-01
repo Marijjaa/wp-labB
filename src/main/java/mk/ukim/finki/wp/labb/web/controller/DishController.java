@@ -18,20 +18,18 @@ public class DishController {
     private final ChefService chefService;
 
     @GetMapping("/dishes")
-    public String getDishesPage(@RequestParam(required = false) String error, Model model){
-        List<Dish> dishes = dishService.listDishes();
+    public String getDishesPage(@RequestParam(required = false) String error,
+                                @RequestParam(required = false) Long chefId,
+                                Model model){
+        List<Dish> dishes = dishService.listDishes(chefId);
         model.addAttribute("dishes", dishes);
+        model.addAttribute("chefs", chefService.listChefs());
         return "listDishes";
     }
 
     @GetMapping("/dishes/dish-form")
     public String getAddDishPage(Model model){
-        return "dish-form";
-    }
-
-    @GetMapping("dishes/dish-form/{id}")
-    public String getEditDishForm(@PathVariable Long id, Model model){
-        model.addAttribute("dish", dishService.findById(id));
+        model.addAttribute("chefs", chefService.listChefs());
         return "dish-form";
     }
 
@@ -39,14 +37,22 @@ public class DishController {
     public String saveDish(@RequestParam String dishId,
                            @RequestParam String name,
                            @RequestParam String cuisine,
-                           @RequestParam int preparationTime){
-        dishService.create(dishId, name, cuisine, preparationTime);
+                           @RequestParam int preparationTime,
+                           @RequestParam Long chefId){
+        dishService.create(dishId, name, cuisine, preparationTime, chefId);
         return "redirect:/dishes";
     }
 
+    @GetMapping("dishes/dish-form/{id}")
+    public String getEditDishForm(@PathVariable Long id, Model model){
+        model.addAttribute("dish", dishService.findById(id));
+        model.addAttribute("chefs", chefService.listChefs());
+        return "dish-form";
+    }
+
     @PostMapping("/dishes/edit/{id}")
-    public String editDish(@PathVariable Long id, @RequestParam String dishId, @RequestParam String name, @RequestParam String cuisine, @RequestParam int preparationTime){
-        dishService.update(id, dishId, name, cuisine, preparationTime);
+    public String editDish(@PathVariable Long id, @RequestParam String dishId, @RequestParam String name, @RequestParam String cuisine, @RequestParam int preparationTime, @RequestParam Long chefId){
+        dishService.update(id, dishId, name, cuisine, preparationTime, chefId);
         return "redirect:/dishes";
     }
 

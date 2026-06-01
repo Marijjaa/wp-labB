@@ -38,7 +38,7 @@ public class DishServlet extends HttpServlet {
         //vrati gi site jadenja i detali za gotvacot
         //zemi go cel objekt
 
-        List<Dish> dishes = dishService.listDishes();
+        List<Dish> dishes = dishService.listDishes(null);
         Chef chef = chefService.findById(chefId);
 
         context.setVariable("dishes", dishes);

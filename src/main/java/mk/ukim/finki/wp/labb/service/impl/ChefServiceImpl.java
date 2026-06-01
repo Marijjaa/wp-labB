@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import mk.ukim.finki.wp.labb.model.Chef;
 import mk.ukim.finki.wp.labb.model.Dish;
 import mk.ukim.finki.wp.labb.repository.ChefRepository;
+import mk.ukim.finki.wp.labb.repository.DishRepository;
 import mk.ukim.finki.wp.labb.service.ChefService;
 import mk.ukim.finki.wp.labb.service.DishService;
 import org.springframework.stereotype.Service;
@@ -15,7 +16,7 @@ import java.util.Optional;
 @Service
 public class ChefServiceImpl implements ChefService {
     private final ChefRepository chefRepository;
-    private final DishService dishService;
+    private final DishRepository dishRepository;
 
     @Override
     public List<Chef> listChefs() {
@@ -39,11 +40,11 @@ public class ChefServiceImpl implements ChefService {
         //chefId
         //prvo najdi go jadenjeto spored dishId
         //najdi go chef spored chefId
-        //potoa dodadi go vo listata na chef
 
-        Dish dish = dishService.findByDishId(dishId);
+        Dish dish = dishRepository.findByDishId(dishId).get();
         Chef chef = findById(chefId);
-        chef.getDishes().add(dish);
+        dish.setChef(chef);
+        dishRepository.save(dish);
         return chefRepository.save(chef);
     }
 }
