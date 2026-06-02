@@ -44,6 +44,7 @@ public class DishServlet extends HttpServlet {
         context.setVariable("dishes", dishes);
         context.setVariable("chef", chef);
 
+        resp.setContentType("text/html;charset=UTF-8");
         springTemplateEngine.process("dishesList.html", context, resp.getWriter());
     }
 

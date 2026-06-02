@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
@@ -8,7 +8,7 @@
     <title>Document</title>
 </head>
 <body>
-<div>
+<div sec:authorize="isAuthenticated()">
     <form method="get" action="/dishes/dish-form">
         <input type="submit" value="Add new dish">
     </form>
@@ -30,11 +30,11 @@
 <div th:each="dish : ${dishes}" style="display: flex">
     <p th:text="|${dish.getDishId()} ${dish.getName()} ${dish.getCuisine()} ${dish.getPreparationTime()}, By: ${dish.getChef().getFirstName()} ${dish.getChef().getLastName()}|"></p>
 
-    <form method="get" th:action="@{/dishes/dish-form/{id} (id = ${dish.getId()})}">
+    <form method="get" th:action="@{/dishes/dish-form/{id} (id = ${dish.getId()})}" sec:authorize="isAuthenticated()">
         <input type="submit" value="Edit">
     </form>
 
-    <form method="post" th:action="@{/dishes/delete/{id} (id = ${dish.getId()})}">
+    <form method="post" th:action="@{/dishes/delete/{id} (id = ${dish.getId()})}" sec:authorize="isAuthenticated()">
         <input type="submit" value="Delete">
     </form>
 </div>
