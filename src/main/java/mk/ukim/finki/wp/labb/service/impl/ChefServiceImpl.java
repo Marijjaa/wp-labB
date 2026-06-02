@@ -6,7 +6,6 @@ import mk.ukim.finki.wp.labb.model.Dish;
 import mk.ukim.finki.wp.labb.repository.ChefRepository;
 import mk.ukim.finki.wp.labb.repository.DishRepository;
 import mk.ukim.finki.wp.labb.service.ChefService;
-import mk.ukim.finki.wp.labb.service.DishService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

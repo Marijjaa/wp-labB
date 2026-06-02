@@ -29,6 +29,7 @@ public class ChefListServlet extends HttpServlet {
         WebContext context = new WebContext(webExchange);
 
         context.setVariable("chefs", chefService.listChefs());
+        resp.setContentType("text/html;charset=UTF-8");
 
         springTemplateEngine.process("listChefs.html", context, resp.getWriter());
     }
